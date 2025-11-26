@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Egyszerű jelen – SaSa műhelye</title>
+<style>
+ body {
+   font-family: Arial, sans-serif;
+   background: #f2f6f9;
+   margin: 0;
+   padding: 0;
+   color: #222;
+ }
+ header {
+   background: #e1eef7;
+   padding: 20px;
+   text-align: center;
+   border-bottom: 4px solid #b3d1e6;
+ }
+ h1 {
+   margin: 0;
+ }
+ .container {
+   max-width: 900px;
+   margin: auto;
+   padding: 20px;
+ }
+ .card {
+   background: white;
+   border-radius: 10px;
+   padding: 20px;
+   margin-bottom: 20px;
+   box-shadow: 0 0 10px rgba(0,0,0,0.1);
+ }
+ .btn {
+   display: inline-block;
+   background: #4a90e2;
+   color: white;
+   padding: 10px 20px;
+   border-radius: 6px;
+   cursor: pointer;
+   margin-top: 10px;
+ }
+ .btn:hover { background: #3b78c1; }
+ .hidden { display: none; }
+ .answer { margin-top: 10px; font-weight: bold; }
+ .correct { color: green; }
+ .wrong { color: red; }
+ .question-block { margin-bottom: 25px; padding-bottom: 10px; border-bottom: 1px solid #ddd; }
+ .option { margin: 5px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Egyszerű Jelen Idő – SaSa műhelye & kódoló irodája</h1>
+</header>
+<div class="container">
+
+  <div id="lesson" class="card">
+    <h2>Magyarázat és példák</h2>
+    <p><strong>Egyszerű jelen idő</strong> – olyan cselekvésekre használjuk, amelyek rendszeresek, általános igazságok, vagy gyakran ismétlődnek.</p>
+
+    <h3>1. Állító mondatok</h3>
+    <p><strong>Szerkezet:</strong> Alany + ige (he/she/it esetén –s)</p>
+    <ul>
+      <li>SaSa <strong>works</strong> in his workshop every day.</li>
+      <li>SaSa <strong>codes</strong> at home in his home office.</li>
+      <li>He <strong>writes</strong> programs for data collection.</li>
+      <li>He <strong>likes</strong> motorcycles.</li>
+    </ul>
+
+    <h3>2. Tagadó mondatok</h3>
+    <p><strong>Szerkezet:</strong> Alany + don't/doesn't + alapige</p>
+    <ul>
+      <li>SaSa <strong>doesn't work</strong> on Sundays.</li>
+      <li>He <strong>doesn't like</strong> slow internet.</li>
+    </ul>
+
+    <h3>3. Kérdő mondatok</h3>
+    <p><strong>Szerkezet:</strong> Do/Does + alany + alapige?</p>
+    <ul>
+      <li><strong>Does</strong> SaSa <strong>work</strong> in the workshop?</li>
+      <li><strong>Do</strong> they <strong>collect</strong> data?</li>
+    </ul>
+
+    <h3>Idő- és helyhatározók</h3>
+    <ul>
+      <li>every day (minden nap)</li>
+      <li>in the workshop (a műhelyben)</li>
+      <li>at home (otthon)</li>
+      <li>on weekdays (hétköznap)</li>
+      <li>in the morning / in the evening</li>
+    </ul>
+
+    <button class="btn" onclick="startTest()">Indítsd a tesztet!</button>
+  </div>
+
+  <div id="test" class="card hidden">
+    <h2>Teszt – Egyszerű jelen SaSa világában</h2>
+    <form id="quizForm"></form>
+    <button class="btn" onclick="checkAnswers()">Ellenőrzés</button>
+    <p id="result"></p>
+  </div>
+
+</div>
+
+<script>
+const questions = [
+  {q:"SaSa ___ in his workshop every day.", a:"works", o:["work","works","working"]},
+  {q:"SaSa ___ programs for data collection.", a:"writes", o:["writes","write","writing"]},
+  {q:"He ___ motorcycles.", a:"likes", o:["like","likes","is liking"]},
+  {q:"He ___ in the home office on weekends.", a:"doesn't work", o:["don't work","doesn't work","isn't work"]},
+  {q:"SaSa ___ code when the internet is slow.", a:"doesn't write", o:["doesn't write","don't writes","isn't writing"]},
+  {q:"___ SaSa work in a workshop?", a:"Does", o:["Do","Does","Is"]},
+  {q:"Where ___ he work?", a:"does", o:["does","do","is"]},
+  {q:"He ___ home at 7 every morning.", a:"leaves", o:["leave","leaves","is leaving"]},
+  {q:"SaSa and his friend ___ data together.", a:"collect", o:["collect","collects","are collecting"]},
+  {q:"They ___ motorcycles in the garage.", a:"repair", o:["repairs","repair","repairing"]},
+  {q:"He ___ coffee in the morning.", a:"drinks", o:["drink","drinks","is drinking"]},
+  {q:"SaSa ___ messages during work.", a:"doesn't read", o:["doesn't read","don't read","isn't reading"]},
+  {q:"___ they work late on Fridays?", a:"Do", o:["Does","Do","Are"]},
+  {q:"He ___ his tools on the desk.", a:"keeps", o:["keep","keeps","is keeping"]},
+  {q:"SaSa ___ at home on Mondays.", a:"works", o:["work","works","working"]}
+];
+
+function startTest(){
+  document.getElementById('lesson').classList.add('hidden');
+  const test = document.getElementById('test');
+  test.classList.remove('hidden');
+  const form = document.getElementById('quizForm');
+  form.innerHTML = '';
+
+  questions.forEach((item, i) => {
+    const block = document.createElement('div');
+    block.className = 'question-block';
+    block.innerHTML = `<p><strong>${i+1}. ${item.q}</strong></p>`;
+
+    item.o.forEach(opt => {
+      block.innerHTML += `
+      <label class="option">
+        <input type="radio" name="q${i}" value="${opt}"> ${opt}
+      </label>`;
+    });
+
+    form.appendChild(block);
+  });
+}
+
+function checkAnswers(){
+  let score = 0;
+  const form = document.getElementById('quizForm');
+  const result = document.getElementById('result');
+  result.innerHTML = '';
+
+  questions.forEach((item, i) => {
+    const chosen = form.querySelector(`input[name='q${i}']:checked`);
+    const block = form.children[i];
+    let feedback = document.createElement('p');
+
+    if (!chosen){
+      feedback.textContent = "Nincs válasz megadva.";
+      feedback.className = "answer wrong";
+    } else if (chosen.value === item.a){
+      score++;
+      feedback.textContent = "Helyes! Ügyes vagy!";
+      feedback.className = "answer correct";
+    } else {
+      feedback.textContent = `Nem egészen! A helyes válasz: ${item.a}`;
+      feedback.className = "answer wrong";
+    }
+    block.appendChild(feedback);
+  });
+
+  if(score === questions.length){
+    result.innerHTML = `<strong class='correct'>Fantasztikus! Minden válasz helyes! 🚀</strong>`;
+  } else {
+    result.innerHTML = `<strong>${score}/${questions.length} helyes válasz. Próbáld újra, menni fog!</strong>`;
+  }
+}
+</script>
+
+</body>
+</html>
